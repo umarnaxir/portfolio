@@ -6,7 +6,9 @@
   <title>Lumora — Independent Design & Engineering Studio</title>
   <meta name="description" content="Lumora is an independent studio crafting brands, products, and the systems that connect them — bold ideas, shipped with quiet precision." />
   <meta name="theme-color" content="#0a0a0a" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='%23b15f2c'%3E%3Cpath d='M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+  <link rel="shortcut icon" href="/favicon.svg?v=2">
+  <link rel="manifest" href="/site.webmanifest?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -277,95 +279,7 @@
       .animated-link:hover .animated-link__inner { transform: none !important; }
     }
 
-    /* ========================================================
-       PAGE LOADER
-       ======================================================== */
-    #page-loader {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2rem;
-      background: var(--ink);
-      color: #ffffff;
-      border-radius: 0 0 2rem 2rem;
-      transform: translateY(0%);
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-    #page-loader.slide-out {
-      transform: translateY(-100%);
-    }
-    .loader-center {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.25rem;
-      text-align: center;
-      opacity: 1;
-      transform: translateY(0);
-      transition: opacity 0.5s ease, transform 0.5s ease;
-    }
-    .loader-center.fade-out {
-      opacity: 0;
-      transform: translateY(-12px);
-    }
-    .loader-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.625rem;
-      font-size: 1.5rem;
-      font-weight: 600;
-    }
-    @media (min-width: 640px) {
-      .loader-brand { font-size: 1.875rem; }
-    }
-    .loader-brand-icon {
-      font-size: 1.875rem;
-      color: var(--accent-from);
-    }
-    .loader-tagline {
-      max-width: 24ch;
-      font-size: 0.875rem;
-      color: rgba(255, 255, 255, 0.55);
-      line-height: 1.4;
-    }
-    .loader-progress-box {
-      width: min(22rem, 72vw);
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-    .loader-track {
-      width: 100%;
-      height: 1px;
-      background: rgba(255, 255, 255, 0.15);
-      position: relative;
-      overflow: hidden;
-    }
-    .loader-fill {
-      height: 100%;
-      background: var(--accent-from);
-      width: 0%;
-      transition: width 0.1s ease-out;
-    }
-    .loader-info {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.75rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: rgba(255, 255, 255, 0.45);
-    }
-    .loader-count {
-      color: rgba(255, 255, 255, 0.8);
-      font-variant-numeric: tabular-nums;
-    }
+    /* No intro preloader: the page renders immediately. */
 
     /* ========================================================
        HEADER (FIXED OVERLAY)
@@ -1825,30 +1739,6 @@
   <a href="#main" class="skip-link">Skip to content</a>
 
   <!-- ========================================================
-       PAGE LOADER
-       ======================================================== -->
-  <div id="page-loader" role="dialog" aria-modal="true" aria-label="Loading Lumora">
-    <div class="loader-center">
-      <div class="loader-brand">
-        <span class="loader-brand-icon">
-          <svg viewBox="0 0 48 48" fill="currentColor" width="1em" height="1em"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>
-        </span>
-        <span>Lumora</span>
-      </div>
-      <p class="loader-tagline">Bold ideas, shipped with quiet precision.</p>
-    </div>
-    <div class="loader-progress-box">
-      <div class="loader-track">
-        <div class="loader-fill" id="loader-fill"></div>
-      </div>
-      <div class="loader-info">
-        <span>Loading</span>
-        <span class="loader-count" id="loader-count">000</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================
        HEADER (FIXED OVERLAY)
        ======================================================== -->
   <header class="site-header" id="site-header">
@@ -2646,54 +2536,8 @@
     applyAdaptiveGrid();
     window.addEventListener('resize', applyAdaptiveGrid);
 
-    /* Global Intro Ready State */
-    let isReady = false;
-
     /* ========================================================
-       PAGE LOADER LOGIC
-       ======================================================== */
-    const pageLoader = document.getElementById('page-loader');
-    const loaderFill = document.getElementById('loader-fill');
-    const loaderCount = document.getElementById('loader-count');
-    const loaderCenter = pageLoader.querySelector('.loader-center');
-
-    // Stop scroll on mount
-    stopScroll();
-
-    const FILL_MS = 1300;
-    const startLoaderTime = performance.now();
-
-    function easeInOutCubic(t) {
-      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    }
-
-    function updateLoader(now) {
-      const elapsed = now - startLoaderTime;
-      const t = Math.min(1, elapsed / FILL_MS);
-      const progress = Math.round(easeInOutCubic(t) * 100);
-
-      loaderFill.style.width = progress + '%';
-      loaderCount.textContent = String(progress).padStart(3, '0');
-
-      if (t < 1) {
-        requestAnimationFrame(updateLoader);
-      } else {
-        // Count complete -> exit animation
-        loaderCenter.classList.add('fade-out');
-        pageLoader.classList.add('slide-out');
-
-        setTimeout(() => {
-          isReady = true;
-          startScroll();
-          pageLoader.style.display = 'none';
-          triggerHeroReveals();
-        }, 700);
-      }
-    }
-    requestAnimationFrame(updateLoader);
-
-    /* ========================================================
-       HERO ENTRANCE REVEALS (gated on isReady)
+       HERO ENTRANCE REVEALS
        ======================================================== */
     function triggerHeroReveals() {
       // Header entrance (delay 150ms)
@@ -2750,6 +2594,8 @@
         document.getElementById('hero-status-bar')?.classList.add('is-revealed');
       }, 900);
     }
+
+    triggerHeroReveals();
 
     /* ========================================================
        LIQUID REVEAL CANVAS EFFECT

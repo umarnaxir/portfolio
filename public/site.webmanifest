@@ -1,0 +1,14 @@
+{
+  "name": "Umar Nazir",
+  "short_name": "Umar Nazir",
+  "icons": [
+    {
+      "src": "/favicon.svg?v=2",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "theme_color": "#0a0a0a",
+  "background_color": "#ffffff",
+  "display": "standalone"
+}

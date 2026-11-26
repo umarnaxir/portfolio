@@ -8,36 +8,36 @@ import { Container } from '@/styles/primitives';
 
 const StatsWrapper = styled.section`
   background: ${({ theme }) => theme.colors.background};
-  padding-bottom: 3.5rem;
+  padding-bottom: 2.5rem;
 
   @media (min-width: 1024px) {
-    padding-bottom: 4.5rem;
+    padding-bottom: 3rem;
   }
 
   @media (max-width: 767px) {
-    padding-bottom: 2.25rem;
+    padding-bottom: 1.75rem;
   }
 `;
 
 const StatsPanel = styled.div<{ $revealed: boolean }>`
   border-radius: ${({ theme }) => theme.radii.card};
   background: ${({ theme }) => theme.colors.ink};
-  padding: 3rem 1.5rem;
+  padding: 2rem 1.25rem;
   color: #ffffff;
   transform: translateY(${({ $revealed }) => ($revealed ? '0' : '40px')}) scale(${({ $revealed }) => ($revealed ? 1 : 0.99)});
   opacity: ${({ $revealed }) => ($revealed ? 1 : 0)};
   transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
 
   @media (min-width: 640px) {
-    padding: 4rem 2rem;
+    padding: 2.75rem 1.75rem;
   }
 
   @media (min-width: 768px) {
-    padding-inline: 4rem;
+    padding-inline: 2.5rem;
   }
 
   @media (max-width: 767px) {
-    padding: 1.75rem 1.25rem;
+    padding: 1.4rem 1rem;
     border-radius: 1.35rem;
   }
 `;
@@ -70,11 +70,11 @@ const StatsH2 = styled.h2<{ $revealed: boolean }>`
 `;
 
 const StatsGrid = styled.ul`
-  margin-top: 3.5rem;
+  margin-top: 2.25rem;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  column-gap: 2rem;
-  row-gap: 3rem;
+  column-gap: 1.5rem;
+  row-gap: 1.75rem;
 
   @media (min-width: 1024px) {
     grid-template-columns: repeat(4, 1fr);
@@ -102,15 +102,15 @@ const StatItem = styled.li<{ $revealed: boolean; $delay: number }>`
     line-height: 1;
 
     @media (min-width: 640px) {
-      font-size: ${({ theme }) => theme.fontSizes['6xl']};
+      font-size: ${({ theme }) => theme.fontSizes['5xl']};
     }
 
     @media (min-width: 768px) {
-      font-size: ${({ theme }) => theme.fontSizes['7xl']};
+      font-size: ${({ theme }) => theme.fontSizes['6xl']};
     }
 
     @media (max-width: 767px) {
-      font-size: clamp(2rem, 8.5vw, 2.5rem);
+      font-size: clamp(1.75rem, 7.5vw, 2.15rem);
     }
   }
 

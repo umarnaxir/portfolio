@@ -22,14 +22,14 @@ const HeaderInner = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-block: 1.5rem;
+  padding-block: 1.1rem;
 
   @media (min-width: 640px) {
-    padding-block: 2rem;
+    padding-block: 1.4rem;
   }
 
   @media (max-width: 767px) {
-    padding-block: 0.95rem;
+    padding-block: 0.8rem;
   }
 `;
 
@@ -77,7 +77,7 @@ const ClockChip = styled.div`
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-radius: ${({ theme }) => theme.radii.pill};
-  padding: 0.55rem 1rem;
+  padding: 0.4rem 0.8rem;
   font-size: ${({ theme }) => theme.fontSizes.xs};
   color: rgba(17, 17, 17, 0.75);
 
@@ -113,7 +113,7 @@ const MenuButton = styled.button`
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-radius: ${({ theme }) => theme.radii.pill};
-  padding: 0.55rem 1.25rem;
+  padding: 0.4rem 0.95rem;
   font-size: ${({ theme }) => theme.fontSizes.xs};
   font-weight: 500;
   text-transform: uppercase;

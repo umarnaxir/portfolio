@@ -37,7 +37,7 @@ const StyledEyebrow = styled.div<{ $variant: string; $pill: boolean }>`
       ? `
         border: 1px solid ${theme.colors.line};
         border-radius: ${theme.radii.pill};
-        padding: 0.375rem 1rem;
+        padding: 0.3rem 0.8rem;
       `
       : ''}
 `;

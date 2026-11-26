@@ -17,19 +17,19 @@ const pulse = keyframes`
 
 const SectionWrapper = styled.section`
   background: ${({ theme }) => theme.colors.background};
-  padding-top: 3.5rem;
-  padding-bottom: 4.5rem;
+  padding-top: 2.5rem;
+  padding-bottom: 3rem;
   position: relative;
   overflow: visible;
 
   @media (min-width: 1024px) {
-    padding-top: 4rem;
-    padding-bottom: 5.5rem;
+    padding-top: 3rem;
+    padding-bottom: 3.5rem;
   }
 
   @media (max-width: 767px) {
-    padding-top: 2.25rem;
-    padding-bottom: 2.5rem;
+    padding-top: 1.75rem;
+    padding-bottom: 1.75rem;
     overflow-x: clip;
   }
 `;
@@ -39,7 +39,7 @@ const SectionHeader = styled.div`
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-bottom: 2.75rem;
+  margin-bottom: 1.75rem;
 
   @media (max-width: 767px) {
     align-items: flex-start;
@@ -61,7 +61,7 @@ const SectionH2 = styled.h2`
 
   @media (max-width: 767px) {
     margin-top: 0;
-    font-size: clamp(1.55rem, 6.5vw, 1.95rem);
+    font-size: clamp(1.4rem, 5.8vw, 1.75rem);
     line-height: 1.18;
   }
 `;
@@ -298,7 +298,7 @@ const StackingCard = styled.div<{ $index: number }>`
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
-  padding: 2.25rem 2rem;
+  padding: 1.75rem 1.5rem;
   color: #ffffff;
   display: flex;
   flex-direction: column;
@@ -318,8 +318,8 @@ const StackingCard = styled.div<{ $index: number }>`
     position: sticky;
     top: calc(7rem + ${({ $index }) => $index * 14}px);
     margin-bottom: 5rem;
-    padding: 2.75rem 3rem;
-    min-height: 28rem;
+    padding: 2rem 2.25rem;
+    min-height: 22rem;
   }
 
   @media (max-width: 767px) {

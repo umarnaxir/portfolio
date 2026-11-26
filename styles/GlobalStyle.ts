@@ -26,9 +26,20 @@ export const GlobalStyle = createGlobalStyle`
     background: ${({ theme }) => theme.colors.background};
     color: ${({ theme }) => theme.colors.foreground};
     font-family: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
     overflow-x: hidden;
     overflow-x: clip;
     min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(177, 95, 44, 0.18);
+    color: ${({ theme }) => theme.colors.ink};
+  }
+
+  a, button {
+    -webkit-tap-highlight-color: transparent;
   }
 
   a {

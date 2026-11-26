@@ -10,20 +10,20 @@ import { Container } from '@/styles/primitives';
 
 const ServicesWrapper = styled.section`
   background: ${({ theme }) => theme.colors.background};
-  padding-block: 3.5rem;
+  padding-block: 2.5rem;
 
   @media (min-width: 1024px) {
-    padding-block: 4.5rem;
+    padding-block: 3rem;
   }
 
   @media (max-width: 767px) {
-    padding-block: 2.25rem;
+    padding-block: 1.75rem;
   }
 `;
 
 const ServicesH2 = styled.h2<{ $revealed: boolean }>`
   margin-top: 1.25rem;
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
   max-width: 16ch;
   font-size: ${({ theme }) => theme.fontSizes['4xl']};
   font-weight: 600;
@@ -31,14 +31,14 @@ const ServicesH2 = styled.h2<{ $revealed: boolean }>`
   overflow: hidden;
 
   @media (min-width: 640px) {
-    margin-bottom: 3.5rem;
+    margin-bottom: 2.5rem;
     font-size: ${({ theme }) => theme.fontSizes['5xl']};
   }
 
   @media (max-width: 767px) {
     margin-top: 0.65rem;
     margin-bottom: 1.35rem;
-    font-size: clamp(1.55rem, 6.5vw, 1.95rem);
+    font-size: clamp(1.4rem, 5.8vw, 1.75rem);
   }
 
   .line-inner {
@@ -73,9 +73,9 @@ const ServiceRow = styled.button`
   align-items: center;
   gap: 1rem;
   border-radius: ${({ theme }) => theme.radii.cardSm};
-  padding-block: 1.5rem;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  padding-block: 1.1rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
   background: rgba(241, 240, 238, 0);
   transition: background 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
               padding-left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -83,13 +83,13 @@ const ServiceRow = styled.button`
 
   @media (min-width: 640px) {
     gap: 1.5rem;
-    padding-block: 2rem;
+    padding-block: 1.5rem;
   }
 
   &:hover {
     background: rgba(241, 240, 238, 1);
-    padding-left: 2rem;
-    padding-right: 1.25rem;
+    padding-left: 1.75rem;
+    padding-right: 1rem;
   }
 
   &:hover .badge-shift {
@@ -99,8 +99,8 @@ const ServiceRow = styled.button`
   @media (hover: none) {
     &:hover {
       background: transparent !important;
-      padding-left: 1.5rem !important;
-      padding-right: 1.5rem !important;
+      padding-left: 1.25rem !important;
+      padding-right: 1.25rem !important;
     }
 
     &:hover .badge-shift {

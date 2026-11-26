@@ -21,14 +21,14 @@ const HeroWrapper = styled.section`
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-radius: 0 0 2rem 2rem;
+  border-radius: 0 0 1.25rem 1.25rem;
   background: ${({ theme }) => theme.colors.heroTo};
   min-height: 100vh;
 
   @media (max-width: 767px) {
     min-height: 100vh;
     min-height: 100svh;
-    border-radius: 0 0 1.5rem 1.5rem;
+    border-radius: 0 0 1rem 1rem;
   }
 `;
 
@@ -107,7 +107,7 @@ const Watermark = styled.div<{ $revealed: boolean }>`
   user-select: none;
   font-weight: 700;
   line-height: 1;
-  font-size: clamp(15rem, 25vw, 26rem);
+  font-size: clamp(10rem, 19vw, 19rem);
   color: ${({ $revealed }) => ($revealed ? 'rgba(255, 255, 255, 0.42)' : 'rgba(255, 255, 255, 0)')};
   transform: translateY(${({ $revealed }) => ($revealed ? '0' : '20px')});
   transition: color 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
@@ -116,7 +116,7 @@ const Watermark = styled.div<{ $revealed: boolean }>`
 
   @media (max-width: 767px) {
     bottom: 11rem;
-    font-size: clamp(6rem, 30vw, 9.5rem);
+    font-size: clamp(5rem, 26vw, 8rem);
     color: ${({ $revealed }) => ($revealed ? 'rgba(255, 255, 255, 0.32)' : 'rgba(255, 255, 255, 0)')};
   }
 `;
@@ -128,36 +128,36 @@ const HeroShell = styled(Container)`
   flex-direction: column;
   justify-content: space-between;
   min-height: 100vh;
-  padding-top: 8.5rem;
+  padding-top: 7rem;
   padding-bottom: 0;
 
   @media (min-width: 1024px) {
-    padding-top: 9.25rem;
+    padding-top: 7.5rem;
   }
 
   @media (max-width: 767px) {
     min-height: 100vh;
     min-height: 100svh;
     justify-content: flex-end;
-    padding-top: 6.75rem;
-    padding-bottom: 2.25rem;
+    padding-top: 5.5rem;
+    padding-bottom: 1.75rem;
   }
 `;
 
 const HeroMainGrid = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
+  gap: 1.75rem;
   flex: 1;
   justify-content: center;
-  padding-bottom: 3rem;
+  padding-bottom: 2rem;
 
   @media (min-width: 1024px) {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
-    gap: 2.5rem;
+    gap: 2rem;
     align-items: center;
-    padding-bottom: 4rem;
+    padding-bottom: 2.5rem;
   }
 
   @media (max-width: 767px) {
@@ -171,7 +171,7 @@ const HeroMainGrid = styled.div`
 const HeroLeftCol = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.15rem;
 
   @media (min-width: 1024px) {
     grid-column: span 7;
@@ -266,6 +266,24 @@ const RevealLineInner = styled.span<{ $revealed: boolean; $delay: number }>`
   @media (max-width: 767px) {
     transition-duration: 550ms;
     transition-delay: ${({ $delay }) => `${Math.min($delay, 180)}ms`};
+  }
+`;
+
+const HeroName = styled.p<{ $revealed: boolean }>`
+  margin: 0;
+  font-size: ${({ theme }) => theme.fontSizes.lg};
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: rgba(17, 17, 17, 0.82);
+  opacity: ${({ $revealed }) => ($revealed ? 1 : 0)};
+  transform: translateY(${({ $revealed }) => ($revealed ? '0' : '10px')});
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition-delay: 120ms;
+
+  @media (max-width: 767px) {
+    font-size: 1rem;
+    transition-duration: 500ms;
+    transition-delay: 80ms;
   }
 `;
 
@@ -514,6 +532,8 @@ export function HeroSection() {
                 <span>Available for projects</span>
               </AvailabilityChip>
             </TopBadgesRow>
+
+            <HeroName $revealed={isReady}>Umar Nazir</HeroName>
 
             <HeroH1>
               <RevealLineWrap>

@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
+import { usePathname } from 'next/navigation';
 import { useScroll } from '../providers/SmoothScrollProvider';
 import { useLiveClock } from '@/hooks/useLiveClock';
 import { LogoMark, CloseIcon, ArrowRight } from '../ui/Icons';
@@ -73,7 +74,7 @@ const NavList = styled.ul`
   gap: 0.25rem;
 `;
 
-const NavItemBtn = styled.button<{ $open: boolean; $delay: number }>`
+const NavItemBtn = styled.button<{ $open: boolean; $delay: number; $active: boolean }>`
   display: flex;
   align-items: baseline;
   gap: 1rem;
@@ -89,11 +90,11 @@ const NavItemBtn = styled.button<{ $open: boolean; $delay: number }>`
   transition-delay: ${({ $delay }) => `${$delay}ms`};
 
   @media (min-width: 640px) {
-    font-size: ${({ theme }) => theme.fontSizes['6xl']};
+    font-size: ${({ theme }) => theme.fontSizes['5xl']};
   }
 
   @media (max-width: 767px) {
-    font-size: clamp(1.75rem, 7vw, 2.25rem);
+    font-size: clamp(1.55rem, 6.2vw, 2rem);
     padding-block: 0.4rem;
     gap: 0.75rem;
   }
@@ -101,12 +102,12 @@ const NavItemBtn = styled.button<{ $open: boolean; $delay: number }>`
   .idx {
     font-size: ${({ theme }) => theme.fontSizes.base};
     font-weight: 400;
-    color: rgba(255, 255, 255, 0.3);
+    color: ${({ $active }) => ($active ? '#cf8047' : 'rgba(255, 255, 255, 0.3)')};
     transition: color 0.3s ease;
   }
 
   .label {
-    color: rgba(255, 255, 255, 0.7);
+    color: ${({ $active }) => ($active ? '#ffffff' : 'rgba(255, 255, 255, 0.7)')};
     transition: color 0.3s ease;
   }
 
@@ -124,7 +125,7 @@ const BottomBar = styled(Container)`
   flex-direction: column;
   gap: 0.75rem;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding-block: 1.5rem;
+  padding-block: 1.15rem;
   font-size: ${({ theme }) => theme.fontSizes.xs};
   text-transform: uppercase;
   letter-spacing: 0.025em;
@@ -162,6 +163,37 @@ const NAV_ITEMS = [
 export function NavOverlay() {
   const { isMenuOpen, closeMenu, scrollTo, openModal } = useScroll();
   const { time } = useLiveClock();
+  const pathname = usePathname();
+  const [activeSection, setActiveSection] = useState('');
+
+  useEffect(() => {
+    if (pathname !== '/') {
+      setActiveSection(pathname === '/projects' ? 'projects' : '');
+      return;
+    }
+
+    const ids = NAV_ITEMS.map((item) => item.target).filter((target) => target !== 'contact');
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    const update = () => {
+      const marker = window.innerHeight * 0.4;
+      let current = 'home';
+      sections.forEach((section) => {
+        if (section.getBoundingClientRect().top <= marker) current = section.id;
+      });
+      setActiveSection(current);
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -205,6 +237,7 @@ export function NavOverlay() {
                 type="button"
                 $open={isMenuOpen}
                 $delay={80 + i * 40}
+                $active={activeSection === item.target}
                 onClick={() => handleNavClick(item.target)}
               >
                 <span className="idx">{item.idx}</span>

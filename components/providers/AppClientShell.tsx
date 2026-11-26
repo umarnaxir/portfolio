@@ -6,7 +6,6 @@ import { theme } from '@/styles/theme';
 import { GlobalStyle } from '@/styles/GlobalStyle';
 import { useAdaptiveGrid } from '@/hooks/useAdaptiveGrid';
 import { SmoothScrollProvider } from './SmoothScrollProvider';
-import { IntroLoader } from '../sections/IntroLoader';
 import { Header } from '../sections/Header';
 import { Footer } from '../sections/Footer';
 import { NavOverlay } from '../sections/NavOverlay';
@@ -19,7 +18,6 @@ export function AppClientShell({ children }: { children: React.ReactNode }) {
     <ThemeProvider theme={theme}>
       <GlobalStyle />
       <SmoothScrollProvider>
-        <IntroLoader />
         <Header />
         {children}
         <Footer />

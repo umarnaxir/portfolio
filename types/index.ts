@@ -4,7 +4,6 @@ export interface Project {
   category: string;
   year: string;
   description: string;
-  longDescription?: string;
   tags: string[];
   link?: string;
   github?: string;

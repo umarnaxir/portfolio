@@ -18,29 +18,29 @@ import { Container } from '@/styles/primitives';
 const FooterWrapper = styled.footer`
   position: relative;
   overflow: hidden;
-  border-radius: 2rem 2rem 0 0;
+  border-radius: 1.25rem 1.25rem 0 0;
   background: ${({ theme }) => theme.colors.ink};
   color: #ffffff;
 
   @media (max-width: 767px) {
-    border-radius: 1.5rem 1.5rem 0 0;
+    border-radius: 1rem 1rem 0 0;
   }
 `;
 
 const FooterShell = styled(Container)`
   position: relative;
   z-index: 10;
-  padding-top: 3.5rem;
-  padding-bottom: 2.5rem;
+  padding-top: 2.5rem;
+    padding-bottom: 1.75rem;
 
   @media (min-width: 1024px) {
-    padding-top: 5rem;
-    padding-bottom: 3rem;
+    padding-top: 3rem;
+    padding-bottom: 2rem;
   }
 
   @media (max-width: 767px) {
-    padding-top: 2.15rem;
-    padding-bottom: 1.5rem;
+    padding-top: 1.75rem;
+    padding-bottom: 1.25rem;
   }
 `;
 
@@ -49,15 +49,15 @@ const CtaRow = styled.div`
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
+  gap: 1.75rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  padding-bottom: 4rem;
+  padding-bottom: 2.5rem;
 
   @media (min-width: 1024px) {
     flex-direction: row;
     align-items: flex-end;
     justify-content: space-between;
-    padding-bottom: 5rem;
+    padding-bottom: 3rem;
   }
 
   @media (max-width: 767px) {
@@ -86,7 +86,7 @@ const CtaEyebrow = styled.div`
 
 const FooterH2 = styled.h2`
   width: 100%;
-  font-size: clamp(2.25rem, 4.5vw, 4.25rem);
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
   font-weight: 600;
   letter-spacing: -0.025em;
   color: #ffffff;
@@ -97,7 +97,7 @@ const FooterH2 = styled.h2`
   }
 
   @media (max-width: 767px) {
-    font-size: clamp(1.42rem, 6vw, 1.8rem);
+    font-size: clamp(1.25rem, 5.2vw, 1.55rem);
     line-height: 1.18;
   }
 `;
@@ -108,10 +108,10 @@ const CtaButtonCol = styled.div`
 
 /* 5-Channel Contact Grid */
 const ContactSection = styled.div`
-  padding-block: 4rem;
+  padding-block: 2.5rem;
 
   @media (max-width: 767px) {
-    padding-block: 1.35rem;
+    padding-block: 1rem;
   }
 `;
 
@@ -183,7 +183,7 @@ const ContactCard = styled.a`
   flex-direction: column;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: 1.75rem 1.5rem;
+  padding: 1.35rem 1.15rem;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -306,7 +306,7 @@ const LegalBar = styled.div`
   justify-content: space-between;
   gap: 1rem;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding-top: 2rem;
+  padding-top: 1.5rem;
   font-size: ${({ theme }) => theme.fontSizes.xs};
   color: rgba(255, 255, 255, 0.45);
 
@@ -337,13 +337,13 @@ const Watermark = styled.div`
   user-select: none;
   font-weight: 700;
   line-height: 1;
-  font-size: clamp(15rem, 25vw, 26rem);
+  font-size: clamp(10rem, 19vw, 19rem);
   color: rgba(255, 255, 255, 0.04);
   white-space: nowrap;
   letter-spacing: -0.04em;
 
   @media (max-width: 767px) {
-    font-size: clamp(5rem, 23vw, 7.5rem);
+    font-size: clamp(4rem, 19vw, 6rem);
     bottom: -0.65rem;
   }
 `;

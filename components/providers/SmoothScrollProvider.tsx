@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useEffect, useState, useCallback, useRef } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -29,7 +30,7 @@ const ScrollContext = createContext<ScrollContextType>({
   scrollTo: () => {},
   stopScroll: () => {},
   startScroll: () => {},
-  isReady: false,
+  isReady: true,
   setReady: () => {},
   isModalOpen: false,
   openModal: () => {},
@@ -43,10 +44,13 @@ export const useScroll = () => useContext(ScrollContext);
 
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   const [lenis, setLenis] = useState<Lenis | null>(null);
-  const [isReady, setReady] = useState(false);
+  const [isReady, setReady] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
+  const pendingScrollRef = useRef<string | null>(null);
+  const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -87,16 +91,50 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     document.documentElement.style.removeProperty('height');
   }, []);
 
-  const scrollTo = useCallback((id: string) => {
+  const scrollToElement = useCallback((id: string) => {
     const el = document.getElementById(id);
-    if (!el) return;
+    if (!el) return false;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(el, { duration: 1.2 });
+      lenisRef.current.scrollTo(el, { duration: 1.1 });
     } else {
       const top = el.getBoundingClientRect().top + window.pageYOffset;
       window.scrollTo({ top, behavior: 'smooth' });
     }
+    return true;
   }, []);
+
+  /**
+   * Works from any route: scrolls when the target exists on the current page,
+   * otherwise returns home first and scrolls once the section has mounted.
+   */
+  const scrollTo = useCallback(
+    (id: string) => {
+      if (scrollToElement(id)) return;
+      if (pathname !== '/') {
+        pendingScrollRef.current = id;
+        router.push('/');
+      }
+    },
+    [pathname, router, scrollToElement]
+  );
+
+  useEffect(() => {
+    if (pathname !== '/') return;
+
+    const target = pendingScrollRef.current || window.location.hash.slice(1);
+    if (!target) return;
+    pendingScrollRef.current = null;
+
+    let frame = 0;
+    let attempts = 0;
+    const attempt = () => {
+      if (scrollToElement(target)) return;
+      if (attempts++ < 40) frame = requestAnimationFrame(attempt);
+    };
+
+    frame = requestAnimationFrame(attempt);
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, scrollToElement]);
 
   const openModal = useCallback(() => {
     setIsMenuOpen(false);

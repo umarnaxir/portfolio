@@ -8,25 +8,20 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { TagChip } from '../ui/TagChip';
 import { ArrowUpRight, ArrowRight } from '../ui/Icons';
 import { projects } from '@/data/projects';
+import type { Project } from '@/types';
 import { Container } from '@/styles/primitives';
 import { useMobileCarousel } from '@/hooks/useMobileCarousel';
 import { MobileCarouselControls } from '../ui/MobileCarouselControls';
 
+const FEATURED_PROJECTS: Project[] = projects.filter((project) => project.featured);
+
 const ProjectsWrapper = styled.section`
   background: ${({ theme }) => theme.colors.background};
-  padding-top: 3.5rem;
-  padding-bottom: 4.5rem;
   position: relative;
   overflow-x: clip;
 
-  @media (min-width: 1024px) {
-    padding-top: 4rem;
-    padding-bottom: 5rem;
-  }
-
   @media (max-width: 767px) {
-    padding-top: 2.25rem;
-    padding-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
   }
 `;
 
@@ -34,21 +29,21 @@ const HeaderBox = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 2.75rem;
+  margin-bottom: 2rem;
   text-align: center;
 
   @media (max-width: 767px) {
-    margin-bottom: 1.5rem;
     align-items: flex-start;
     text-align: left;
+    margin-bottom: 1.5rem;
   }
 `;
 
 const ProjectsH2 = styled.h2`
   font-size: ${({ theme }) => theme.fontSizes['4xl']};
   font-weight: 600;
-  letter-spacing: -0.02em;
-  margin-top: 1rem;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
   color: ${({ theme }) => theme.colors.foreground};
 
   @media (min-width: 640px) {
@@ -56,74 +51,72 @@ const ProjectsH2 = styled.h2`
   }
 
   @media (max-width: 767px) {
-    font-size: clamp(1.55rem, 6.5vw, 1.95rem);
-    margin-top: 0;
+    font-size: clamp(1.45rem, 6vw, 1.8rem);
   }
 `;
 
 const SubtitleText = styled.p`
-  margin-top: 0.75rem;
-  max-width: 36rem;
+  margin-top: 0.7rem;
+  max-width: 38rem;
   font-size: ${({ theme }) => theme.fontSizes.base};
-  color: rgba(17, 17, 17, 0.65);
-  line-height: 1.5;
+  color: rgba(17, 17, 17, 0.62);
+  line-height: 1.55;
 
   @media (max-width: 767px) {
-    margin-top: 0.45rem;
-    font-size: 0.875rem;
-    line-height: 1.48;
+    font-size: 0.85rem;
+    line-height: 1.5;
   }
 `;
 
-const DesktopScrollHint = styled.div`
+/* The whole showcase (heading + cards) is pinned on desktop so the intro stays visible. */
+const DesktopShowcase = styled.div`
   display: none;
-  font-size: ${({ theme }) => theme.fontSizes.xs};
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: ${({ theme }) => theme.colors.accent};
-  margin-top: 1.75rem;
-  text-align: center;
 
   @media (min-width: 1024px) {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-  }
-`;
-
-/* Desktop Pinned Horizontal Track */
-const DesktopTrackWrapper = styled.div`
-  display: none;
-
-  @media (min-width: 1024px) {
-    display: block;
+    flex-direction: column;
     width: 100%;
+    padding-top: 3rem;
+    padding-bottom: 2.25rem;
     overflow: hidden;
   }
+
+  @media (min-width: 1024px) and (max-height: 760px) {
+    padding-top: 2rem;
+    padding-bottom: 1.5rem;
+  }
 `;
 
-const HorizontalPinSection = styled.div`
-  position: relative;
+const MobileShowcase = styled(Container)`
+  padding-top: 2.25rem;
+
+  @media (min-width: 1024px) {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    padding-top: 1.75rem;
+  }
+`;
+
+const HorizontalViewport = styled.div`
   width: 100%;
   overflow: hidden;
 `;
 
 const HorizontalTrack = styled.div`
   display: flex;
-  gap: 2.5rem;
-  padding-left: clamp(2rem, 5vw, 6rem);
-  padding-right: 20vw;
+  gap: 2rem;
   width: max-content;
+  padding-left: calc(max(0px, (100vw - 78rem) / 2) + 2rem);
+  padding-right: calc(max(0px, (100vw - 78rem) / 2) + 2rem);
   will-change: transform;
 `;
 
-/* Tablet Vertical List & Mobile Horizontal Touch Carousel */
 const MobileProjectsList = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.75rem;
 
   @media (min-width: 1024px) {
     display: none;
@@ -132,8 +125,8 @@ const MobileProjectsList = styled.div`
   @media (max-width: 767px) {
     flex-direction: row;
     gap: 0.75rem;
-    margin-inline: -1.125rem;
-    padding: 0.25rem 1.125rem 0.75rem;
+    margin-inline: -1rem;
+    padding: 0.25rem 1rem 0.75rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
@@ -151,176 +144,75 @@ const MobileProjectSlide = styled.div`
   width: 100%;
 
   @media (max-width: 767px) {
-    flex: 0 0 85%;
-    max-width: 21rem;
+    flex: 0 0 86%;
+    max-width: 22rem;
     scroll-snap-align: start;
-    scroll-margin-left: 1.125rem;
+    scroll-margin-left: 1rem;
     display: flex;
   }
 `;
 
-/* Immersive Project Card: 70% Image on Left, 30% Information on Right */
-const ProjectCard = styled.div`
+/* Clean 60/40 card: no borders, no shadows, no gradient seam. */
+const ProjectCard = styled.article`
   position: relative;
-  border-radius: 16px;
-  background: #0a0a0a;
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.32);
   display: flex;
   flex-direction: column;
+  width: 100%;
+  background: #0a0a0a;
+  color: #ffffff;
+  border-radius: 10px;
   overflow: hidden;
-  transform-style: preserve-3d;
-  will-change: transform;
-  transition: border-color 0.4s ease, box-shadow 0.4s ease;
 
   @media (min-width: 1024px) {
+    flex: 0 0 auto;
     flex-direction: row;
-    width: clamp(740px, 62vw, 980px);
-    min-width: clamp(740px, 62vw, 980px);
-    height: clamp(520px, 62vh, 620px);
+    width: clamp(660px, 60vw, 900px);
+    height: clamp(450px, 58vh, 560px);
   }
 
-  @media (max-width: 1023px) {
-    width: 100%;
-    min-height: 30rem;
+  @media (min-width: 768px) and (max-width: 1023px) {
+    min-height: 25rem;
   }
 
   @media (max-width: 767px) {
-    min-height: auto;
-    border-radius: 14px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-    transform-style: flat;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      border-color: rgba(177, 95, 44, 0.65);
-      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.48), 0 0 35px rgba(177, 95, 44, 0.2);
-    }
-
-    &:hover .preview-img {
-      transform: scale(1.1) translateY(-4px);
-      filter: contrast(1.05) brightness(1.03);
-    }
-
-    &:hover .hover-glow-shimmer {
-      opacity: 1;
-    }
-
-    &:hover .image-reveal-tag {
-      opacity: 1;
-      transform: translateY(0);
-      border-color: rgba(177, 95, 44, 0.5);
-    }
-
-    &:hover .badge-rotate {
-      transform: rotate(45deg) scale(1.1);
-      background: ${({ theme }) => theme.colors.accent};
-      color: #ffffff;
-    }
-
-    &:hover .card-action-btn {
-      background: ${({ theme }) => theme.colors.accent};
-      border-color: ${({ theme }) => theme.colors.accentFrom};
-      color: #ffffff;
-      box-shadow: 0 4px 18px rgba(177, 95, 44, 0.4);
-    }
+    border-radius: 8px;
   }
 `;
 
-const CardImageContainer = styled.div`
+const CardImage = styled.div`
   position: relative;
+  flex-shrink: 0;
   width: 100%;
-  height: 280px;
-  background: #0c0c0c;
+  height: 230px;
+  background: #111111;
   overflow: hidden;
 
   @media (min-width: 1024px) {
-    flex: 0 0 70%;
-    width: 70%;
+    flex: 0 0 60%;
+    width: 60%;
     height: 100%;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    height: 270px;
   }
 
   @media (max-width: 767px) {
-    height: 185px;
+    height: 190px;
   }
 
-  .preview-img {
+  img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: top center;
     display: block;
-    will-change: transform;
-    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
-
-    @media (max-width: 767px) {
-      width: 110%;
-      max-width: none;
-      margin-left: -5%;
-      transition: none;
-    }
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .hover-glow-shimmer {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-    background: radial-gradient(circle at 40% 40%, rgba(255, 140, 50, 0.22) 0%, rgba(177, 95, 44, 0.08) 50%, transparent 80%);
-    mix-blend-mode: screen;
-  }
-
-  .image-reveal-tag {
-    position: absolute;
-    top: 1.25rem;
-    left: 1.25rem;
-    padding: 0.35rem 0.85rem;
-    border-radius: 9999px;
-    background: rgba(10, 10, 10, 0.75);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    font-size: 0.7rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: rgba(255, 255, 255, 0.9);
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    transform: translateY(-2px);
-    opacity: 0.85;
-    transition: all 0.3s ease;
-    z-index: 2;
-
-    @media (max-width: 767px) {
-      top: 0.75rem;
-      left: 0.75rem;
-      padding: 0.25rem 0.65rem;
-      font-size: 0.625rem;
-    }
-
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #cf8047;
-    }
-  }
-
-  .image-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to right, transparent 70%, rgba(10, 10, 10, 0.95) 100%),
-                linear-gradient(to top, rgba(10, 10, 10, 0.6) 0%, transparent 40%);
-    pointer-events: none;
-
-    @media (max-width: 1023px) {
-      background: linear-gradient(to bottom, transparent 65%, rgba(10, 10, 10, 0.95));
+  @media (hover: hover) and (pointer: fine) {
+    ${ProjectCard}:hover & img {
+      transform: scale(1.03);
     }
   }
 `;
@@ -329,220 +221,250 @@ const CardContent = styled.div`
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 1.75rem 1.75rem;
+  flex: 1;
+  min-width: 0;
+  padding: 1.5rem;
   background: #0a0a0a;
 
   @media (min-width: 1024px) {
-    flex: 0 0 30%;
-    width: 30%;
-    height: 100%;
-    padding: 2.25rem 2rem;
-    border-left: 1px solid rgba(255, 255, 255, 0.04);
+    flex: 0 0 40%;
+    width: 40%;
+    padding: 1.75rem 1.6rem;
   }
 
   @media (max-width: 767px) {
-    flex: 1;
-    padding: 1.15rem 1.1rem;
+    padding: 1.1rem;
   }
 
   .meta-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 0.85rem;
-
-    @media (max-width: 767px) {
-      margin-bottom: 0.55rem;
-    }
-  }
-
-  .category-pill {
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: ${({ theme }) => theme.colors.accentFrom};
-    background: rgba(177, 95, 44, 0.15);
-    border: 1px solid rgba(177, 95, 44, 0.3);
-    padding: 0.3rem 0.75rem;
-    border-radius: 6px;
-
-    @media (max-width: 767px) {
-      font-size: 0.65rem;
-      padding: 0.25rem 0.55rem;
-    }
-  }
-
-  .year-tag {
-    font-size: 0.8rem;
-    color: rgba(255, 255, 255, 0.45);
-    font-family: monospace;
-
-    @media (max-width: 767px) {
-      font-size: 0.72rem;
-    }
-  }
-
-  .title-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
     gap: 0.75rem;
-    margin-bottom: 0.75rem;
 
-    @media (max-width: 767px) {
-      margin-bottom: 0.45rem;
-      gap: 0.5rem;
+    .category {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #cf8047;
+      background: rgba(207, 128, 71, 0.12);
+      padding: 0.3rem 0.55rem;
+      border-radius: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .year {
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.5);
+      font-variant-numeric: tabular-nums;
     }
   }
 
   h3 {
-    font-size: clamp(1.25rem, 1.6vw, 1.65rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: #ffffff;
+    margin-top: 1rem;
+    font-size: clamp(1.25rem, 1.7vw, 1.7rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
     line-height: 1.25;
+    color: #ffffff;
 
     @media (max-width: 767px) {
-      font-size: 1.15rem;
-      line-height: 1.22;
+      font-size: 1.2rem;
+      margin-top: 0.8rem;
     }
   }
 
   p {
-    font-size: ${({ theme }) => theme.fontSizes.sm};
+    margin-top: 0.75rem;
+    font-size: 0.82rem;
+    line-height: 1.6;
     color: rgba(255, 255, 255, 0.68);
-    line-height: 1.55;
 
     @media (max-width: 767px) {
-      font-size: 0.8125rem;
-      line-height: 1.48;
-    }
-  }
-
-  .tags-and-link {
-    margin-top: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    padding-top: 1.25rem;
-
-    @media (max-width: 767px) {
-      margin-top: 0.9rem;
-      padding-top: 0.85rem;
-      gap: 0.8rem;
+      font-size: 0.8rem;
+      line-height: 1.55;
     }
   }
 
   .tags-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
+    gap: 0.4rem;
+    margin-top: 1.15rem;
+
+    > span {
+      font-size: 0.68rem;
+      padding: 0.25rem 0.55rem;
+      border-color: rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.78);
+    }
 
     @media (max-width: 767px) {
-      gap: 0.35rem;
+      margin-top: 0.9rem;
     }
   }
 
-  .card-action-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    padding: 0.75rem 1.25rem;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    text-decoration: none;
-    transition: all 0.25s ease;
+  .card-actions {
+    margin-top: auto;
+    padding-top: 1.15rem;
+    display: flex;
+    gap: 0.55rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 
     @media (max-width: 767px) {
-      padding: 0.6rem 1rem;
-      font-size: 0.8rem;
-    }
-
-    &:active {
-      background: ${({ theme }) => theme.colors.accent};
-      border-color: ${({ theme }) => theme.colors.accentFrom};
-      color: #ffffff;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      &:hover {
-        background: ${({ theme }) => theme.colors.accent};
-        border-color: ${({ theme }) => theme.colors.accentFrom};
-        color: #ffffff;
-        box-shadow: 0 4px 18px rgba(177, 95, 44, 0.4);
-      }
+      flex-direction: column;
+      gap: 0.45rem;
+      padding-top: 0.95rem;
+      margin-top: 1.1rem;
     }
   }
 `;
 
-const CardBadge = styled.span`
-  width: 2.5rem;
-  height: 2.5rem;
-  display: grid;
-  place-items: center;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  font-size: 1.1rem;
-  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-  flex-shrink: 0;
+const ActionButton = styled.a<{ $primary?: boolean }>`
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.62rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 
-  @media (max-width: 767px) {
-    width: 2rem;
-    height: 2rem;
-    font-size: 0.9rem;
+  ${({ $primary }) =>
+    $primary
+      ? `
+        background: #ffffff;
+        color: #0a0a0a;
+        border: 1px solid #ffffff;
+      `
+      : `
+        background: transparent;
+        color: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+      `}
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-2px);
+      background: ${({ theme }) => theme.colors.accentFrom};
+      border-color: ${({ theme }) => theme.colors.accentFrom};
+      color: #ffffff;
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
   }
 `;
 
 const ViewMoreBox = styled.div`
   display: flex;
   justify-content: center;
-  margin-top: 4.5rem;
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
 
   @media (max-width: 767px) {
-    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    padding-bottom: 1rem;
   }
 `;
 
 const ViewAllLink = styled(Link)`
   display: inline-flex;
   align-items: center;
-  gap: 0.625rem;
-  border-radius: 8px;
-  padding: 0.875rem 2.25rem;
+  gap: 0.6rem;
+  border-radius: 6px;
+  padding: 0.7rem 1.6rem;
   font-size: ${({ theme }) => theme.fontSizes.sm};
   font-weight: 600;
   background: ${({ theme }) => theme.colors.ink};
   color: #ffffff;
   text-decoration: none;
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s ease;
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      background: ${({ theme }) => theme.colors.accent};
     }
   }
 
   @media (max-width: 767px) {
-    padding: 0.72rem 1.5rem;
-    font-size: 0.8125rem;
+    padding: 0.65rem 1.25rem;
+    font-size: 0.8rem;
   }
 `;
 
-const FEATURED_PROJECTS = projects.slice(0, 4);
+function ProjectIntro() {
+  return (
+    <HeaderBox>
+      <ProjectsH2>Featured Projects</ProjectsH2>
+      <SubtitleText>
+        A curated showcase of flagship web platforms, e-commerce systems, and full-stack applications engineered for performance and conversion.
+      </SubtitleText>
+    </HeaderBox>
+  );
+}
+
+function ProjectCardView({ project, mobile = false }: { project: Project; mobile?: boolean }) {
+  return (
+    <ProjectCard>
+      <CardImage>
+        {project.image && (
+          <img src={project.image} alt={project.title} loading="lazy" />
+        )}
+      </CardImage>
+
+      <CardContent>
+        <div className="meta-row">
+          <span className="category">{project.category}</span>
+          <span className="year">{project.year}</span>
+        </div>
+
+        <h3>{project.title}</h3>
+        <p>{project.description}</p>
+
+        <div className="tags-group">
+          {(mobile ? project.tags.slice(0, 4) : project.tags.slice(0, 5)).map((tag) => (
+            <TagChip key={tag} variant="light">
+              {tag}
+            </TagChip>
+          ))}
+        </div>
+
+        <div className="card-actions">
+          <ActionButton
+            href={project.link || '#'}
+            target="_blank"
+            rel="noopener noreferrer"
+            $primary
+          >
+            <span>Live Demo</span>
+            <ArrowUpRight size="0.875rem" />
+          </ActionButton>
+          <ActionButton
+            href={project.link || '#'}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>View Project</span>
+            <ArrowRight size="0.875rem" />
+          </ActionButton>
+        </div>
+      </CardContent>
+    </ProjectCard>
+  );
+}
 
 export function ProjectsSection() {
-  const sectionRef = useRef<HTMLDivElement>(null);
   const pinSectionRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -554,7 +476,6 @@ export function ProjectsSection() {
     handleScroll,
   } = useMobileCarousel(FEATURED_PROJECTS.length, {
     align: 'start',
-    enableImageParallax: true,
     enableCardScale: true,
   });
 
@@ -568,216 +489,63 @@ export function ProjectsSection() {
 
     const mm = gsap.matchMedia();
 
-    // Desktop: Pin and horizontal scroll
+    // Distance is recomputed on every refresh/resize so the final card is never clipped.
     mm.add('(min-width: 1024px)', () => {
-      const totalWidth = track.scrollWidth;
-      const windowWidth = window.innerWidth;
-      const scrollDistance = totalWidth - windowWidth + 140;
+      const getDistance = () => {
+        const viewport = track.parentElement?.clientWidth || window.innerWidth;
+        return Math.max(0, track.scrollWidth - viewport);
+      };
 
-      if (scrollDistance > 0) {
-        const tween = gsap.to(track, {
-          x: -scrollDistance,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: pinSection,
-            pin: true,
-            scrub: 1.1,
-            start: 'top 8%',
-            end: () => `+=${scrollDistance}`,
-            invalidateOnRefresh: true,
-          },
-        });
+      const tween = gsap.to(track, {
+        x: () => -getDistance(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: pinSection,
+          start: 'top top',
+          end: () => `+=${Math.max(getDistance(), 1)}`,
+          pin: true,
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+          anticipatePin: 1,
+        },
+      });
 
-        return () => {
-          tween.scrollTrigger?.kill();
-          tween.kill();
-        };
-      }
+      return () => {
+        tween.scrollTrigger?.kill();
+        tween.kill();
+        gsap.set(track, { clearProps: 'transform' });
+      };
     });
 
     return () => mm.revert();
   }, []);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (typeof window !== 'undefined' && (window.innerWidth < 768 || window.matchMedia('(hover: none)').matches)) {
-      return;
-    }
-    const el = e.currentTarget;
-    const rect = el.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-
-    const tiltX = (y / (rect.height / 2)) * -6;
-    const tiltY = (x / (rect.width / 2)) * 6;
-
-    gsap.to(el, {
-      rotateX: tiltX,
-      rotateY: tiltY,
-      transformPerspective: 1200,
-      ease: 'power2.out',
-      duration: 0.4,
-    });
-  };
-
-  const handleMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (typeof window !== 'undefined' && (window.innerWidth < 768 || window.matchMedia('(hover: none)').matches)) {
-      return;
-    }
-    gsap.to(e.currentTarget, {
-      rotateX: 0,
-      rotateY: 0,
-      ease: 'power2.out',
-      duration: 0.6,
-    });
-  };
-
   return (
-    <ProjectsWrapper id="projects" ref={sectionRef}>
-      <Container>
-        <HeaderBox>
-          <ProjectsH2>Featured Projects</ProjectsH2>
-          <SubtitleText>
-            A curated showcase of flagship web platforms, e-commerce systems, and full-stack applications engineered for performance and conversion.
-          </SubtitleText>
-
-          <DesktopScrollHint>
-            <span>← Explore Featured Works Horizontally →</span>
-          </DesktopScrollHint>
-        </HeaderBox>
-      </Container>
-
-      {/* Desktop Horizontal Track: 1 full card + half of the next card */}
-      <DesktopTrackWrapper ref={pinSectionRef}>
-        <HorizontalPinSection>
+    <ProjectsWrapper id="projects">
+      {/* Desktop: pinned sticky showcase with the heading permanently visible */}
+      <DesktopShowcase ref={pinSectionRef}>
+        <Container>
+          <ProjectIntro />
+        </Container>
+        <HorizontalViewport>
           <HorizontalTrack ref={trackRef}>
             {FEATURED_PROJECTS.map((project) => (
-              <ProjectCard
-                key={project.id}
-                onMouseMove={handleMouseMove}
-                onMouseLeave={handleMouseLeave}
-              >
-                <CardImageContainer>
-                  {project.image && (
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="preview-img"
-                      loading="lazy"
-                    />
-                  )}
-                  <div className="hover-glow-shimmer" />
-                  <div className="image-reveal-tag">
-                    <span className="dot" />
-                    <span>Featured Work</span>
-                  </div>
-                  <div className="image-overlay" />
-                </CardImageContainer>
-
-                <CardContent>
-                  <div>
-                    <div className="meta-row">
-                      <span className="category-pill">{project.category}</span>
-                      <span className="year-tag">{project.year}</span>
-                    </div>
-
-                    <div className="title-row">
-                      <h3>{project.title}</h3>
-                      <CardBadge className="badge-rotate">
-                        <ArrowUpRight size="1em" />
-                      </CardBadge>
-                    </div>
-
-                    <p>{project.description}</p>
-                  </div>
-
-                  <div className="tags-and-link">
-                    <div className="tags-group">
-                      {project.tags.slice(0, 4).map((t, ti) => (
-                        <TagChip key={ti} variant="light">
-                          {t}
-                        </TagChip>
-                      ))}
-                    </div>
-
-                    <a
-                      href={project.link || '#'}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="card-action-btn"
-                    >
-                      <span>Live Demo</span>
-                      <ArrowRight size="0.875rem" />
-                    </a>
-                  </div>
-                </CardContent>
-              </ProjectCard>
+              <ProjectCardView key={project.id} project={project} />
             ))}
           </HorizontalTrack>
-        </HorizontalPinSection>
-      </DesktopTrackWrapper>
+        </HorizontalViewport>
+      </DesktopShowcase>
 
-      {/* Tablet Vertical List & Mobile Touch Horizontal Carousel */}
+      {/* Tablet: vertical list. Mobile: native swipe carousel. */}
+      <MobileShowcase>
+        <ProjectIntro />
+      </MobileShowcase>
+
       <Container>
         <MobileProjectsList ref={mobileTrackRef} onScroll={handleScroll} role="list">
-          {FEATURED_PROJECTS.map((project, idx) => (
-            <MobileProjectSlide key={project.id} ref={setSlideRef(idx)} role="listitem">
-              <ProjectCard>
-                <CardImageContainer>
-                  {project.image && (
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="preview-img"
-                      data-carousel-img
-                      loading="lazy"
-                    />
-                  )}
-                  <div className="hover-glow-shimmer" data-carousel-glow />
-                  <div className="image-reveal-tag">
-                    <span className="dot" />
-                    <span>Featured Work</span>
-                  </div>
-                  <div className="image-overlay" />
-                </CardImageContainer>
-
-                <CardContent>
-                  <div>
-                    <div className="meta-row">
-                      <span className="category-pill">{project.category}</span>
-                      <span className="year-tag">{project.year}</span>
-                    </div>
-
-                    <div className="title-row">
-                      <h3>{project.title}</h3>
-                      <CardBadge className="badge-rotate">
-                        <ArrowUpRight size="1em" />
-                      </CardBadge>
-                    </div>
-
-                    <p>{project.description}</p>
-                  </div>
-
-                  <div className="tags-and-link">
-                    <div className="tags-group">
-                      {project.tags.slice(0, 3).map((t, ti) => (
-                        <TagChip key={ti} variant="light">
-                          {t}
-                        </TagChip>
-                      ))}
-                    </div>
-
-                    <a
-                      href={project.link || '#'}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="card-action-btn"
-                    >
-                      <span>Live Demo</span>
-                      <ArrowRight size="0.875rem" />
-                    </a>
-                  </div>
-                </CardContent>
-              </ProjectCard>
+          {FEATURED_PROJECTS.map((project, index) => (
+            <MobileProjectSlide key={project.id} ref={setSlideRef(index)} role="listitem">
+              <ProjectCardView project={project} mobile />
             </MobileProjectSlide>
           ))}
         </MobileProjectsList>
@@ -791,7 +559,7 @@ export function ProjectsSection() {
 
         <ViewMoreBox>
           <ViewAllLink href="/projects">
-            <span>View All {projects.length}+ Projects Archive</span>
+            <span>View All {projects.length} Projects</span>
             <ArrowRight size="1em" />
           </ViewAllLink>
         </ViewMoreBox>

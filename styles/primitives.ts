@@ -52,14 +52,14 @@ export const Container = styled(Box)`
   max-width: ${({ theme }) => theme.maxContainer};
   margin-inline: auto;
   width: 100%;
-  padding-inline: 1.125rem;
+  padding-inline: 1rem;
 
   @media (min-width: 640px) {
-    padding-inline: 2rem;
+    padding-inline: 1.5rem;
   }
 
   @media (min-width: 1024px) {
-    padding-inline: 2.5rem;
+    padding-inline: 2rem;
   }
 `;
 

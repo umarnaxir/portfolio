@@ -13,7 +13,7 @@ const StyledChip = styled.span<{ $variant: string }>`
   display: inline-flex;
   align-items: center;
   border-radius: ${({ theme }) => theme.radii.pill};
-  padding: 0.5rem 1rem;
+  padding: 0.35rem 0.75rem;
   font-size: ${({ theme }) => theme.fontSizes.sm};
   font-weight: 500;
 

@@ -8,16 +8,14 @@ The interface combines near-white content surfaces (`#ffffff`, `#f1f0ee`), high-
 
 ## Key Features & Sections
 
-- **Preloader (`IntroLoader.tsx`)**: Full-screen dark entrance overlay counting from `000` to `100` before unlocking scroll and triggering above-the-fold reveals.
 - **Minimal Fixed Navbar (`Header.tsx` & `NavOverlay.tsx`)**: Displays brand identity, live studio local time (`useLiveClock.ts`), and a fullscreen dark navigation drawer (`Home`, `About`, `Projects`, `Experience`, `Services`, `Contact`) with automatic closing on navigation.
 - **Interactive Hero (`HeroSection.tsx`, `LiquidRevealCanvas.tsx`, `HeroCardCarousel.tsx`)**:
   - Full-bleed cursor-following sunset-orange liquid canvas trail and dual-layer radial spotlights.
   - Centered transparent portrait (`/images/umar.png`) anchored at the bottom with subtle hover lighting transitions and locked positioning.
   - Background `UMAR` watermark, left-aligned hero headline (`Software Engineer & SEO Executive`), social links, and an interactive highlight carousel card.
-- **Live GitHub Contributions (`GitHubContributionsSection.tsx` & `/api/github-contributions`)**: Real-time animated GitHub activity card placed right after The Engineer section, fetching live daily commit contributions and year filters directly from GitHub with responsive horizontal mobile swipe support.
 - **The Engineer Statement (`AboutSection.tsx`)**: Features the `/images/umar.jpeg` portrait in a 3D tilt card alongside a GSAP ScrollTrigger word-by-word animated statement.
 - **Engineering Methodology (`CreativeBand.tsx`)**: "From Conception to Search Dominance" showcase with four-stage interactive methodology cards (`Think`, `Design`, `Build`, `Grow`), asymmetric corners, ScrollTrigger entrance, and cursor-driven 3D tilt.
-- **Featured Projects (`ProjectsSection.tsx` & `/projects`)**: Desktop horizontal ScrollTrigger-pinned showcase displaying 70/30 image-to-detail project cards, responsive stacked cards on mobile/tablet, plus a full category-filterable directory at `/projects`.
+- **Featured Projects (`ProjectsSection.tsx` & `/projects`)**: Sticky desktop horizontal showcase with 60/40 image-to-detail cards and a visible section heading, responsive stacked cards on tablet/mobile, plus a full category-filterable directory of all 22 reference projects at `/projects`.
 - **Work Experience & Leadership (`ExperienceSection.tsx`)**: Sticky milestone sidebar paired with vertically stacking ScrollTrigger career cards covering NexGen Developers, Vipthra Technologies, Saibbyweb, and Harmukh Technologies.
 - **Services & Stats (`ServicesSection.tsx` & `StatsSection.tsx`)**: Interactive full-width service rows covering Web Development, Full-Stack Systems, Mobile Apps, E-Commerce, Technical SEO, and AI/ML Solutions, followed by a dark metrics panel with scroll-driven counters.
 - **Footer & Inquiry Flow (`Footer.tsx`, `ContactModal.tsx`, `app/api/contact/route.ts`)**: Direct contact channel cards (WhatsApp, LinkedIn, GitHub, Email, Phone), watermark typography, and an inquiry modal backed by a Next.js API endpoint (`/api/contact`).
@@ -38,7 +36,6 @@ The interface combines near-white content surfaces (`#ffffff`, `#f1f0ee`), high-
 nexgen/
 ├── app/
 │   ├── api/contact/route.ts                # Contact inquiry POST endpoint
-│   ├── api/github-contributions/route.ts   # Real-time GitHub contributions proxy API
 │   ├── projects/                # Filterable full projects showcase page
 │   ├── layout.tsx               # Root layout, metadata, OpenGraph & StyledComponentsRegistry
 │   └── page.tsx                 # Main portfolio landing page

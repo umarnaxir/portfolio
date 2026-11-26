@@ -5,16 +5,16 @@ import gsap from 'gsap';
 
 interface UseMobileCarouselOptions {
   align?: 'start' | 'center';
-  enableImageParallax?: boolean;
   enableCardScale?: boolean;
 }
 
+/**
+ * Tracks the active slide of a native scroll-snap track and provides a smooth
+ * programmatic goToSlide helper. Deliberately keeps motion minimal — there is
+ * no image/content parallax in this hook.
+ */
 export function useMobileCarousel(count: number, options: UseMobileCarouselOptions = {}) {
-  const {
-    align = 'start',
-    enableImageParallax = false,
-    enableCardScale = true,
-  } = options;
+  const { align = 'start', enableCardScale = true } = options;
 
   const trackRef = useRef<HTMLDivElement>(null);
   const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -28,26 +28,29 @@ export function useMobileCarousel(count: number, options: UseMobileCarouselOptio
     []
   );
 
-  const updateTransforms = useCallback(() => {
+  const resetTransforms = useCallback(() => {
+    slideRefs.current.forEach((slide) => {
+      if (slide) gsap.set(slide, { clearProps: 'transform,opacity' });
+    });
+  }, []);
+
+  const updateActiveIndex = useCallback(() => {
     const track = trackRef.current;
     if (!track || typeof window === 'undefined') return;
 
     if (window.innerWidth >= 768) {
-      slideRefs.current.forEach((slide) => {
-        if (!slide) return;
-        gsap.set(slide, { clearProps: 'transform,opacity' });
-        const img = slide.querySelector<HTMLElement>('[data-carousel-img]');
-        if (img) gsap.set(img, { clearProps: 'transform' });
-        const glow = slide.querySelector<HTMLElement>('[data-carousel-glow]');
-        if (glow) gsap.set(glow, { clearProps: 'opacity' });
-      });
+      resetTransforms();
+      setActiveIndex((prev) => (prev === 0 ? prev : 0));
       return;
     }
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const style = window.getComputedStyle(track);
     const padLeft = parseFloat(style.paddingLeft) || 0;
     const trackRect = track.getBoundingClientRect();
+    const anchorTrack =
+      align === 'center' ? trackRect.left + trackRect.width / 2 : trackRect.left + padLeft;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let closestIdx = 0;
     let minDistance = Infinity;
@@ -55,9 +58,8 @@ export function useMobileCarousel(count: number, options: UseMobileCarouselOptio
     slideRefs.current.forEach((slide, idx) => {
       if (!slide) return;
       const slideRect = slide.getBoundingClientRect();
-
-      const anchorTrack = align === 'center' ? trackRect.left + trackRect.width / 2 : trackRect.left + padLeft;
-      const anchorSlide = align === 'center' ? slideRect.left + slideRect.width / 2 : slideRect.left;
+      const anchorSlide =
+        align === 'center' ? slideRect.left + slideRect.width / 2 : slideRect.left;
       const pixelDiff = anchorSlide - anchorTrack;
       const absDiff = Math.abs(pixelDiff);
 
@@ -66,46 +68,26 @@ export function useMobileCarousel(count: number, options: UseMobileCarouselOptio
         closestIdx = idx;
       }
 
-      if (prefersReducedMotion) return;
-
-      const stride = Math.max(slideRect.width, 1);
-      const signedDelta = Math.max(-1.2, Math.min(1.2, pixelDiff / stride));
-      const dist = Math.min(Math.abs(signedDelta), 1);
-
-      if (enableCardScale) {
+      if (enableCardScale && !prefersReducedMotion) {
+        const stride = Math.max(slideRect.width, 1);
+        const dist = Math.min(absDiff / stride, 1);
         gsap.set(slide, {
-          scale: 1 - dist * 0.04,
-          opacity: 1 - dist * 0.18,
+          scale: 1 - dist * 0.02,
+          opacity: 1 - dist * 0.12,
         });
-      }
-
-      if (enableImageParallax) {
-        const img = slide.querySelector<HTMLElement>('[data-carousel-img]');
-        if (img) {
-          gsap.set(img, {
-            x: signedDelta * -14,
-            scale: 1 + (1 - dist) * 0.055,
-          });
-        }
-        const glow = slide.querySelector<HTMLElement>('[data-carousel-glow]');
-        if (glow) {
-          gsap.set(glow, {
-            opacity: (1 - dist) * 0.55,
-          });
-        }
       }
     });
 
     setActiveIndex((prev) => (prev === closestIdx ? prev : closestIdx));
-  }, [align, enableCardScale, enableImageParallax]);
+  }, [align, enableCardScale, resetTransforms]);
 
   const handleScroll = useCallback(() => {
     if (rafRef.current !== null) return;
     rafRef.current = requestAnimationFrame(() => {
       rafRef.current = null;
-      updateTransforms();
+      updateActiveIndex();
     });
-  }, [updateTransforms]);
+  }, [updateActiveIndex]);
 
   const goToSlide = useCallback(
     (rawIndex: number) => {
@@ -123,12 +105,12 @@ export function useMobileCarousel(count: number, options: UseMobileCarouselOptio
           ? slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2
           : Math.max(0, slide.offsetLeft - padLeft);
 
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       setActiveIndex(index);
 
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (prefersReducedMotion) {
         track.scrollLeft = targetLeft;
-        updateTransforms();
+        updateActiveIndex();
         return;
       }
 
@@ -139,17 +121,17 @@ export function useMobileCarousel(count: number, options: UseMobileCarouselOptio
         scrollLeft: targetLeft,
         duration: 0.55,
         ease: 'power3.out',
-        onUpdate: updateTransforms,
+        onUpdate: updateActiveIndex,
         onComplete: () => {
           track.style.scrollSnapType = '';
-          updateTransforms();
+          updateActiveIndex();
         },
         onInterrupt: () => {
           track.style.scrollSnapType = '';
         },
       });
     },
-    [align, count, updateTransforms]
+    [align, count, updateActiveIndex]
   );
 
   useEffect(() => {
@@ -160,18 +142,19 @@ export function useMobileCarousel(count: number, options: UseMobileCarouselOptio
       track.style.scrollSnapType = '';
     };
 
-    const rafInit = requestAnimationFrame(updateTransforms);
-    window.addEventListener('resize', updateTransforms);
+    const rafInit = requestAnimationFrame(updateActiveIndex);
+    window.addEventListener('resize', updateActiveIndex);
     track?.addEventListener('touchstart', cancelOnTouch, { passive: true });
 
     return () => {
       cancelAnimationFrame(rafInit);
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-      window.removeEventListener('resize', updateTransforms);
+      window.removeEventListener('resize', updateActiveIndex);
       track?.removeEventListener('touchstart', cancelOnTouch);
       if (track) gsap.killTweensOf(track);
+      resetTransforms();
     };
-  }, [updateTransforms]);
+  }, [updateActiveIndex, resetTransforms]);
 
   return {
     trackRef,
@@ -181,4 +164,3 @@ export function useMobileCarousel(count: number, options: UseMobileCarouselOptio
     handleScroll,
   };
 }
-

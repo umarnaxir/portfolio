@@ -19,16 +19,16 @@ const AboutWrapper = styled.section`
 const AboutShell = styled(Container)`
   display: flex;
   flex-direction: column;
-  gap: 3rem;
-  padding-block: 3.5rem;
+  gap: 2.25rem;
+  padding-block: 2.5rem;
 
   @media (min-width: 1024px) {
-    padding-block: 4.5rem;
+    padding-block: 3rem;
   }
 
   @media (max-width: 767px) {
-    padding-block: 2.25rem;
-    gap: 1.5rem;
+    padding-block: 1.75rem;
+    gap: 1.25rem;
   }
 `;
 
@@ -36,16 +36,16 @@ const StatementGrid = styled.div`
   display: grid;
   grid-template-columns: 1fr;
   align-items: center;
-  gap: 2.5rem;
+  gap: 1.75rem;
 
   @media (min-width: 1024px) {
-    grid-template-columns: 420px 1fr;
-    gap: 3.5rem;
+    grid-template-columns: 350px 1fr;
+    gap: 2.5rem;
   }
 
   @media (min-width: 1280px) {
-    grid-template-columns: 460px 1fr;
-    gap: 4.5rem;
+    grid-template-columns: 380px 1fr;
+    gap: 3rem;
   }
 
   @media (max-width: 767px) {
@@ -67,9 +67,9 @@ const EngineerBlock = styled.div`
 const ProfileCardWrap = styled.div`
   position: relative;
   width: 100%;
-  max-width: 460px;
-  height: 380px;
-  border-radius: 18px;
+  max-width: 380px;
+  height: 320px;
+  border-radius: 14px;
   background: #0a0a0a;
   border: 1px solid rgba(17, 17, 17, 0.1);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
@@ -79,13 +79,13 @@ const ProfileCardWrap = styled.div`
   transition: box-shadow 0.4s ease, border-color 0.4s ease;
 
   @media (min-width: 1024px) {
-    height: 420px;
+    height: 350px;
   }
 
   @media (max-width: 767px) {
-    height: clamp(245px, 66vw, 310px);
+    height: clamp(220px, 58vw, 270px);
     max-width: 100%;
-    border-radius: 14px;
+    border-radius: 12px;
   }
 
   &:hover {

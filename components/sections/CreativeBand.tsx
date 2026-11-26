@@ -11,16 +11,16 @@ import { MobileCarouselControls } from '../ui/MobileCarouselControls';
 
 const SectionWrapper = styled.section`
   background: ${({ theme }) => theme.colors.background};
-  padding-block: 3.5rem;
+  padding-block: 2.5rem;
   position: relative;
   overflow: hidden;
 
   @media (min-width: 1024px) {
-    padding-block: 4.5rem;
+    padding-block: 3rem;
   }
 
   @media (max-width: 767px) {
-    padding-block: 2.25rem;
+    padding-block: 1.75rem;
   }
 `;
 
@@ -28,19 +28,19 @@ const SectionHeader = styled.div`
   text-align: center;
   max-width: 76rem;
   margin-inline: auto;
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
 
   @media (min-width: 1024px) {
-    margin-bottom: 3.5rem;
+    margin-bottom: 2.5rem;
   }
 
   @media (max-width: 767px) {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
     text-align: left;
   }
 
   h2 {
-    font-size: clamp(2rem, 3.8vw, 3.4rem);
+    font-size: clamp(1.7rem, 3.2vw, 2.8rem);
     font-weight: 600;
     letter-spacing: -0.025em;
     color: ${({ theme }) => theme.colors.foreground};
@@ -52,7 +52,7 @@ const SectionHeader = styled.div`
     }
 
     @media (max-width: 767px) {
-      font-size: clamp(1.5rem, 6.4vw, 1.85rem);
+      font-size: clamp(1.35rem, 5.6vw, 1.65rem);
       line-height: 1.18;
       margin-inline: 0;
     }
@@ -94,8 +94,8 @@ const FlowGrid = styled.div`
     display: flex;
     flex-direction: row;
     gap: 0.75rem;
-    margin-inline: -1.125rem;
-    padding: 0.25rem 1.125rem 0.75rem;
+    margin-inline: -1rem;
+    padding: 0.25rem 1rem 0.75rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
@@ -119,7 +119,7 @@ const CardWrapper = styled.div`
     flex: 0 0 82%;
     max-width: 20rem;
     scroll-snap-align: start;
-    scroll-margin-left: 1.125rem;
+    scroll-margin-left: 1rem;
     height: auto;
   }
 `;
@@ -127,8 +127,8 @@ const CardWrapper = styled.div`
 const OrganicCard = styled.div<{ $radius: string; $variant: 'light' | 'accent' | 'dark' | 'surface' }>`
   position: relative;
   height: 100%;
-  min-height: 22rem;
-  padding: 2.25rem 1.75rem;
+  min-height: 18rem;
+  padding: 1.75rem 1.4rem;
   border-radius: ${({ $radius }) => $radius};
   display: flex;
   flex-direction: column;
@@ -140,13 +140,13 @@ const OrganicCard = styled.div<{ $radius: string; $variant: 'light' | 'accent' |
   transition: box-shadow 0.4s ease, border-color 0.4s ease;
 
   @media (min-width: 1024px) {
-    min-height: 24rem;
-    padding: 2.25rem 1.75rem;
+    min-height: 19rem;
+    padding: 1.75rem 1.4rem;
   }
 
   @media (max-width: 767px) {
-    min-height: 15.5rem;
-    padding: 1.35rem 1.25rem;
+    min-height: 13rem;
+    padding: 1.1rem 1rem;
   }
 
   /* Decorative sketch-like outline */
