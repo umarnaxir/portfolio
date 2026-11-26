@@ -2,6 +2,7 @@
 
 import React from 'react';
 import styled, { keyframes } from 'styled-components';
+import { Container } from '@/styles/primitives';
 
 const ROW_1_PROJECTS = [
   'Exceptional IAS Academy',
@@ -48,50 +49,66 @@ const marqueeLtr = keyframes`
   }
 `;
 
-const MarqueeContainer = styled.div<{ $revealed: boolean }>`
+const MarqueeFrame = styled.div<{ $revealed: boolean }>`
   position: absolute;
   top: 4.85rem;
   inset-inline: 0;
   z-index: 4;
   pointer-events: none;
   user-select: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.42rem;
-  overflow: hidden;
-  padding-block: 0.25rem;
   opacity: ${({ $revealed }) => ($revealed ? 1 : 0)};
   transform: translateY(${({ $revealed }) => ($revealed ? '0' : '-6px')});
   transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: 200ms;
+
+  @media (min-width: 640px) {
+    top: 5.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    top: 5.65rem;
+  }
+
+  @media (max-width: 767px) {
+    top: 3.75rem;
+  }
+`;
+
+const MarqueeContainer = styled(Container)`
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  overflow: hidden;
+  padding-block: 0.25rem;
   mask-image: linear-gradient(
     to right,
     transparent 0%,
-    rgba(0, 0, 0, 0.9) 8%,
-    rgba(0, 0, 0, 0.9) 92%,
+    rgba(0, 0, 0, 0.25) 4%,
+    #000000 12%,
+    #000000 88%,
+    rgba(0, 0, 0, 0.25) 96%,
     transparent 100%
   );
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0%,
-    rgba(0, 0, 0, 0.9) 8%,
-    rgba(0, 0, 0, 0.9) 92%,
+    rgba(0, 0, 0, 0.25) 4%,
+    #000000 12%,
+    #000000 88%,
+    rgba(0, 0, 0, 0.25) 96%,
     transparent 100%
   );
 
   @media (min-width: 640px) {
-    top: 5.5rem;
     gap: 0.48rem;
   }
 
   @media (min-width: 1024px) {
-    top: 5.65rem;
     gap: 0.5rem;
   }
 
   @media (max-width: 767px) {
-    top: 3.75rem;
     gap: 0.3rem;
   }
 `;
@@ -175,23 +192,24 @@ function renderProjectSet(items: string[], keyPrefix: string) {
 
 export function ProjectShowcaseMarquee({ revealed }: { revealed: boolean }) {
   return (
-    <MarqueeContainer $revealed={revealed} aria-label="Engineered Projects Showcase">
-      {/* Row 1: 10 projects moving continuously Right to Left */}
-      <MarqueeRowViewport>
-        <MarqueeTrack $direction="rtl" $duration={44}>
-          {renderProjectSet(ROW_1_PROJECTS, 'r1-a')}
-          {renderProjectSet(ROW_1_PROJECTS, 'r1-b')}
-        </MarqueeTrack>
-      </MarqueeRowViewport>
+    <MarqueeFrame $revealed={revealed} aria-label="Engineered Projects Showcase">
+      <MarqueeContainer>
+        {/* Row 1: 10 projects moving continuously Right to Left */}
+        <MarqueeRowViewport>
+          <MarqueeTrack $direction="rtl" $duration={44}>
+            {renderProjectSet(ROW_1_PROJECTS, 'r1-a')}
+            {renderProjectSet(ROW_1_PROJECTS, 'r1-b')}
+          </MarqueeTrack>
+        </MarqueeRowViewport>
 
-      {/* Row 2: 11 projects moving continuously Left to Right */}
-      <MarqueeRowViewport>
-        <MarqueeTrack $direction="ltr" $duration={48}>
-          {renderProjectSet(ROW_2_PROJECTS, 'r2-a')}
-          {renderProjectSet(ROW_2_PROJECTS, 'r2-b')}
-        </MarqueeTrack>
-      </MarqueeRowViewport>
-    </MarqueeContainer>
+        {/* Row 2: 11 projects moving continuously Left to Right */}
+        <MarqueeRowViewport>
+          <MarqueeTrack $direction="ltr" $duration={48}>
+            {renderProjectSet(ROW_2_PROJECTS, 'r2-a')}
+            {renderProjectSet(ROW_2_PROJECTS, 'r2-b')}
+          </MarqueeTrack>
+        </MarqueeRowViewport>
+      </MarqueeContainer>
+    </MarqueeFrame>
   );
 }
-

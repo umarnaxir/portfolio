@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -324,7 +324,7 @@ const CardContent = styled.div`
   }
 `;
 
-const ActionButton = styled.a<{ $primary?: boolean }>`
+const actionButtonStyles = css<{ $primary?: boolean }>`
   flex: 1;
   display: inline-flex;
   align-items: center;
@@ -363,6 +363,14 @@ const ActionButton = styled.a<{ $primary?: boolean }>`
   &:active {
     transform: translateY(0);
   }
+`;
+
+const ActionButton = styled.a<{ $primary?: boolean }>`
+  ${actionButtonStyles}
+`;
+
+const ActionLink = styled(Link)<{ $primary?: boolean }>`
+  ${actionButtonStyles}
 `;
 
 const ViewMoreBox = styled.div`
@@ -450,14 +458,10 @@ function ProjectCardView({ project, mobile = false }: { project: Project; mobile
             <span>Live on</span>
             <ArrowUpRight size="0.875rem" />
           </ActionButton>
-          <ActionButton
-            href={project.link || '#'}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <ActionLink href="/projects">
             <span>View Project</span>
             <ArrowRight size="0.875rem" />
-          </ActionButton>
+          </ActionLink>
         </div>
       </CardContent>
     </ProjectCard>

@@ -4,15 +4,14 @@ import React, { useState } from 'react';
 import styled from 'styled-components';
 import Link from 'next/link';
 import { Eyebrow } from '@/components/ui/Eyebrow';
-import { TagChip } from '@/components/ui/TagChip';
 import { ArrowLeft, ArrowUpRight } from '@/components/ui/Icons';
 import { projects } from '@/data/projects';
 import { Container } from '@/styles/primitives';
 
 const PageWrapper = styled.main`
-  background: ${({ theme }) => theme.colors.background};
+  background: #fdf8f4;
   padding-top: 5.25rem;
-  padding-bottom: 4rem;
+  padding-bottom: 3rem;
   min-height: 100vh;
 
   @media (max-width: 767px) {
@@ -49,10 +48,10 @@ const TopBar = styled.div`
 `;
 
 const PageHeader = styled.div`
-  margin-bottom: 2.25rem;
+  margin-bottom: 1.75rem;
 
   @media (max-width: 767px) {
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.5rem;
   }
 
   h1 {
@@ -89,7 +88,7 @@ const FilterRow = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 
   @media (max-width: 767px) {
     flex-wrap: nowrap;
@@ -97,7 +96,7 @@ const FilterRow = styled.div`
     margin-inline: -1rem;
     padding-inline: 1rem;
     padding-bottom: 0.25rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
 
@@ -143,54 +142,57 @@ const FilterBtn = styled.button<{ $active: boolean }>`
 const ProjectsGrid = styled.div`
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.75rem;
+  gap: 1.25rem;
 
   @media (min-width: 768px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
+    gap: clamp(1.5rem, 3vw, 3rem);
   }
 `;
 
-/* Light, quiet surface — no dark content panel and no shadow. */
+/* Editorial archive card: full image, quiet type, solid action. */
 const Card = styled.a`
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border-radius: 6px;
+  height: 100%;
+  border: 1px solid #eee5de;
+  border-radius: 10px;
   background: #ffffff;
-  border: 1px solid ${({ theme }) => theme.colors.line};
+  box-shadow: 0 8px 24px rgba(72, 46, 28, 0.06);
   color: ${({ theme }) => theme.colors.foreground};
   overflow: hidden;
   text-decoration: none;
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
       transform: translateY(-2px);
-      border-color: rgba(177, 95, 44, 0.45);
+      border-color: #e3d4c8;
+      box-shadow: 0 10px 28px rgba(72, 46, 28, 0.09);
     }
 
     &:hover .card-preview-img {
       transform: scale(1.02);
     }
 
-    &:hover .card-action {
-      color: ${({ theme }) => theme.colors.accent};
+    &:hover .card-cta {
+      background: #222222;
     }
   }
 `;
 
 const CardImage = styled.div`
+  position: relative;
   box-sizing: border-box;
   width: 100%;
-  height: 240px;
-  padding: 0.85rem;
-  background: ${({ theme }) => theme.colors.surface};
+  aspect-ratio: 1.64;
+  border-radius: 9px 9px 0 0;
+  background: #f8f6f4;
   overflow: hidden;
 
   @media (max-width: 767px) {
-    height: 200px;
-    padding: 0.65rem;
+    aspect-ratio: 1.5;
   }
 
   .card-preview-img {
@@ -201,6 +203,31 @@ const CardImage = styled.div`
     display: block;
     transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   }
+
+  .live-badge {
+    position: absolute;
+    right: 1rem;
+    bottom: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #111111;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    backdrop-filter: blur(6px);
+  }
+
+  .live-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #111111;
+  }
 `;
 
 const CardContent = styled.div`
@@ -208,81 +235,105 @@ const CardContent = styled.div`
   flex-direction: column;
   flex: 1;
   min-width: 0;
-  padding: 1.35rem 1.5rem 1.5rem;
+  padding: 1.5rem 1rem 1.25rem;
 
   @media (max-width: 767px) {
-    padding: 1.15rem;
+    padding: 1.15rem 0.75rem 1rem;
   }
 
-  .top-meta {
+  .meta-line {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem;
-
-    .category {
-      font-size: 0.66rem;
-      font-weight: 600;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: ${({ theme }) => theme.colors.accentFrom};
-      background: rgba(177, 95, 44, 0.1);
-      padding: 0.28rem 0.55rem;
-      border-radius: 4px;
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-    }
-
-    .year {
-      flex-shrink: 0;
-      font-size: 0.75rem;
-      color: ${({ theme }) => theme.colors.muted};
-      font-variant-numeric: tabular-nums;
-    }
+    gap: 0.45rem;
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #858585;
   }
 
   h2 {
     margin-top: 0.9rem;
-    font-size: ${({ theme }) => theme.fontSizes['2xl']};
+    font-size: 1.85rem;
     font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1.25;
-    color: ${({ theme }) => theme.colors.foreground};
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    color: #000000;
+
+    @media (max-width: 767px) {
+      font-size: 1.5rem;
+    }
   }
 
   p {
-    margin-top: 0.55rem;
-    font-size: 0.84rem;
-    line-height: 1.6;
-    color: rgba(17, 17, 17, 0.66);
+    margin-top: 0.65rem;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: #595959;
+
+    @media (max-width: 767px) {
+      font-size: 0.86rem;
+    }
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: auto;
+    padding-top: 2rem;
+
+    @media (max-width: 767px) {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1rem;
+      padding-top: 1.5rem;
+    }
   }
 
   .tags-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-top: 1rem;
+    gap: 0.45rem;
+    min-width: 0;
 
     > span {
-      font-size: 0.68rem;
-      padding: 0.25rem 0.55rem;
-      color: rgba(17, 17, 17, 0.72);
-      background: ${({ theme }) => theme.colors.surface};
-      border-color: ${({ theme }) => theme.colors.line};
+      padding: 0.4rem 0.7rem;
+      border-radius: 7px;
+      background: #f5f5f5;
+      color: #494949;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
     }
   }
 
-  .card-action {
+  .card-cta {
+    flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    margin-top: auto;
-    padding-top: 1.1rem;
-    font-size: 0.78rem;
+    justify-content: center;
+    gap: 0.6rem;
+    min-width: 13rem;
+    min-height: 2.6rem;
+    padding: 0.65rem 1rem;
+    border-radius: 999px;
+    background: #000000;
+    color: #ffffff;
+    font-size: 0.76rem;
     font-weight: 600;
-    color: ${({ theme }) => theme.colors.ink};
-    transition: color 0.25s ease;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    transition: background 0.25s ease;
+
+    @media (max-width: 767px) {
+      align-self: flex-end;
+      min-width: 11rem;
+    }
   }
 `;
 
@@ -349,30 +400,35 @@ export default function ProjectsPage() {
                     className="card-preview-img"
                     loading="lazy"
                   />
+                  <span className="live-badge">Live Project</span>
                 </CardImage>
               )}
 
               <CardContent>
-                <div className="top-meta">
-                  <span className="category">{project.category}</span>
-                  <span className="year">{project.year}</span>
+                <div className="meta-line">
+                  <span>{project.year}</span>
+                  <span aria-hidden="true">•</span>
+                  <span>{project.category}</span>
                 </div>
 
                 <h2>{project.title}</h2>
                 <p>{project.description}</p>
 
-                <div className="tags-row">
-                  {project.tags.map((tag) => (
-                    <TagChip key={tag} variant="dark">
-                      {tag}
-                    </TagChip>
-                  ))}
-                </div>
+                <div className="card-footer">
+                  <div className="tags-row">
+                    {project.tags.slice(0, 3).map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                    {project.tags.length > 3 && (
+                      <span>+{project.tags.length - 3}</span>
+                    )}
+                  </div>
 
-                <span className="card-action">
-                  <span>Live on</span>
-                  <ArrowUpRight size="0.9rem" />
-                </span>
+                  <span className="card-cta">
+                    <span>Live on</span>
+                    <ArrowUpRight size="0.9rem" />
+                  </span>
+                </div>
               </CardContent>
             </Card>
           ))}

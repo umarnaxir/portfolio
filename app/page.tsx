@@ -9,6 +9,7 @@ import { ProjectsSection } from '@/components/sections/ProjectsSection';
 import { ExperienceSection } from '@/components/sections/ExperienceSection';
 import { ServicesSection } from '@/components/sections/ServicesSection';
 import { StatsSection } from '@/components/sections/StatsSection';
+import { ContactSection } from '@/components/sections/ContactSection';
 
 const Main = styled.main`
   position: relative;
@@ -24,6 +25,7 @@ export default function HomePage() {
       <ExperienceSection />
       <ServicesSection />
       <StatsSection />
+      <ContactSection />
     </Main>
   );
 }

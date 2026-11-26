@@ -20,7 +20,7 @@ const StatsWrapper = styled.section`
 `;
 
 const StatsPanel = styled.div<{ $revealed: boolean }>`
-  border-radius: ${({ theme }) => theme.radii.card};
+  border-radius: ${({ theme }) => theme.radii.cardSm};
   background: ${({ theme }) => theme.colors.ink};
   padding: 2rem 1.25rem;
   color: #ffffff;
@@ -38,7 +38,7 @@ const StatsPanel = styled.div<{ $revealed: boolean }>`
 
   @media (max-width: 767px) {
     padding: 1.4rem 1rem;
-    border-radius: 1.35rem;
+    border-radius: 1rem;
   }
 `;
 
