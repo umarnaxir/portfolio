@@ -152,10 +152,9 @@ const StickySidebar = styled.div`
 
 const SidebarCard = styled.div`
   background: #ffffff;
-  border-radius: 14px;
+  border-radius: 6px;
   border: 1px solid rgba(17, 17, 17, 0.08);
-  padding: 1.75rem 1.5rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  padding: 1.5rem 1.35rem;
 `;
 
 const SidebarTitle = styled.h3`
@@ -200,7 +199,7 @@ const MilestoneItem = styled.button<{ $active: boolean }>`
   text-align: left;
   cursor: pointer;
   padding: 0.6rem 0.65rem;
-  border-radius: 10px;
+  border-radius: 6px;
   transition: all 0.25s ease;
   position: relative;
   z-index: 1;
@@ -289,28 +288,22 @@ const VerticalCardsDeck = styled.div`
 const StackingCard = styled.div<{ $index: number }>`
   position: relative;
   width: 100%;
-  background: #0a0a0a;
-  background-image: radial-gradient(
-    circle at top right,
-    rgba(177, 95, 44, 0.22) 0%,
-    rgba(10, 10, 10, 0.98) 60%
-  );
-  border-radius: 16px;
+  background: #000000;
+  border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
-  padding: 1.75rem 1.5rem;
+  padding: 1.6rem 1.5rem;
   color: #ffffff;
+  text-align: left;
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 1.35rem;
   will-change: transform, opacity;
   transform-style: preserve-3d;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.3s ease;
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
       border-color: rgba(177, 95, 44, 0.55);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 28px rgba(177, 95, 44, 0.16);
     }
   }
 
@@ -318,17 +311,16 @@ const StackingCard = styled.div<{ $index: number }>`
     position: sticky;
     top: calc(7rem + ${({ $index }) => $index * 14}px);
     margin-bottom: 5rem;
-    padding: 2rem 2.25rem;
-    min-height: 22rem;
+    padding: 1.8rem 2rem;
+    min-height: 21rem;
   }
 
   @media (max-width: 767px) {
     flex: 0 0 100%;
     scroll-snap-align: start;
-    padding: 1.25rem 1.15rem;
-    gap: 1rem;
-    border-radius: 14px;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+    padding: 1.15rem 1.05rem;
+    gap: 0.9rem;
+    border-radius: 6px;
     transform-style: flat;
   }
 
@@ -338,12 +330,12 @@ const StackingCard = styled.div<{ $index: number }>`
     align-items: flex-start;
     gap: 1.25rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    padding-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
     flex-wrap: wrap;
 
     @media (max-width: 767px) {
       gap: 0.65rem;
-      padding-bottom: 0.85rem;
+      padding-bottom: 0.8rem;
     }
   }
 
@@ -368,14 +360,14 @@ const StackingCard = styled.div<{ $index: number }>`
     }
 
     h3 {
-      font-size: clamp(1.6rem, 2.4vw, 2.15rem);
-      font-weight: 700;
+      font-size: clamp(1.5rem, 2.2vw, 2rem);
+      font-weight: 600;
       color: #ffffff !important;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
 
       @media (max-width: 767px) {
-        font-size: 1.22rem;
+        font-size: 1.18rem;
       }
     }
 
@@ -403,9 +395,9 @@ const StackingCard = styled.div<{ $index: number }>`
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.45rem 0.95rem;
-    border-radius: 8px;
-    font-size: ${({ theme }) => theme.fontSizes.xs};
+    padding: 0.4rem 0.8rem;
+    border-radius: 5px;
+    font-size: 0.72rem;
     font-weight: 600;
     font-family: monospace;
     background: rgba(255, 255, 255, 0.08);
@@ -440,14 +432,13 @@ const StackingCard = styled.div<{ $index: number }>`
   }
 
   .description-text {
-    font-size: 1rem;
-    line-height: 1.65;
-    color: #ffffff !important;
-    opacity: 0.95;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
 
     @media (max-width: 767px) {
-      font-size: 0.84rem;
-      line-height: 1.52;
+      font-size: 0.82rem;
+      line-height: 1.5;
     }
   }
 
@@ -485,10 +476,9 @@ const StackingCard = styled.div<{ $index: number }>`
 
       li {
         position: relative;
-        padding-left: 1.5rem;
-        font-size: 0.925rem;
-        color: #ffffff !important;
-        opacity: 0.9;
+        padding-left: 1.4rem;
+        font-size: 0.875rem;
+        color: rgba(255, 255, 255, 0.88);
         line-height: 1.55;
 
         @media (max-width: 767px) {
@@ -510,7 +500,7 @@ const StackingCard = styled.div<{ $index: number }>`
 
   .skills-row {
     margin-top: auto;
-    padding-top: 1.5rem;
+    padding-top: 1.25rem;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     display: flex;
     flex-wrap: wrap;
@@ -528,13 +518,13 @@ const StackingCard = styled.div<{ $index: number }>`
 const SkillBadge = styled.span`
   display: inline-flex;
   align-items: center;
-  border-radius: 9999px;
-  padding: 0.4rem 0.9rem;
-  font-size: 0.825rem;
+  border-radius: 6px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: #ffffff !important;
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   letter-spacing: 0.02em;
   transition: all 0.25s ease;
 

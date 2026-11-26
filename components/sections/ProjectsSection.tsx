@@ -447,7 +447,7 @@ function ProjectCardView({ project, mobile = false }: { project: Project; mobile
             rel="noopener noreferrer"
             $primary
           >
-            <span>Live Demo</span>
+            <span>Live on</span>
             <ArrowUpRight size="0.875rem" />
           </ActionButton>
           <ActionButton

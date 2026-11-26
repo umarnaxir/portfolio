@@ -28,7 +28,8 @@ The interface combines near-white content surfaces (`#ffffff`, `#f1f0ee`), high-
 - **Styling**: `styled-components` `^6.6.0` (compiler transform enabled in `next.config.ts`) & `styled-system` `^5.1.5`
 - **Animations**: `gsap` `^3.15.1` (`ScrollTrigger`)
 - **Smooth Scrolling**: `lenis` `^1.3.27`
-- **Linting**: ESLint `^9` (`eslint-config-next`)
+- **Validation & Email**: `zod` `^4.6.7`, `nodemailer` `^10.6.1` (SMTP)
+- **Linting & Tests**: ESLint `^9` (`eslint-config-next`), Node.js built-in test runner
 
 ## Project Structure
 
@@ -54,6 +55,8 @@ nexgen/
 │   ├── useAdaptiveGrid.ts       # Viewport-based root rem scaling
 │   └── useLiveClock.ts          # Real-time local studio time & date
 ├── lib/
+│   ├── contact-schema.ts        # Shared Zod contact validation & field errors
+│   ├── contact-email.ts         # SMTP config parsing, escaping & email template
 │   └── registry.tsx             # Server-side Styled Components registry
 ├── public/
 │   └── images/                  # Portrait photos (umar.png, umar.jpeg) & project previews
@@ -103,11 +106,30 @@ To serve production mode on a specific host and port (e.g., port `8000`):
 npx next start -H 0.0.0.0 -p 8000
 ```
 
-### Type Checking & Linting
+### Contact Form Environment Variables
+
+The inquiry form validates on the client with Zod, posts JSON to `/api/contact`, validates again on the server, and sends email through Nodemailer over SMTP.
+
+Copy `.env.example` to `.env.local` for local development and fill in your real values. `.env*` files are gitignored; never commit credentials.
+
+| Variable | Purpose |
+| --- | --- |
+| `SMTP_HOST` | SMTP server host (for Gmail: `smtp.gmail.com`) |
+| `SMTP_PORT` | SMTP port (commonly `465` for SSL or `587` for STARTTLS) |
+| `SMTP_SECURE` | Boolean: `true`/`1`/`yes`/`on` for SSL, `false`/`0`/`no`/`off` for STARTTLS |
+| `SMTP_USER` | Authenticated sending address; also used as the email `from` address |
+| `SMTP_PASS` | SMTP password or Gmail app password (never the account password) |
+
+Messages are delivered to the inbox configured in `data/personal.ts` (`personalInfo.email`). The visitor's submitted email is set as `replyTo`, so replying in your mail client goes directly to them. No SMTP credentials are logged.
+
+For deployment, add the same five variables in your hosting provider's dashboard (for example, Vercel → Project Settings → Environment Variables) for every environment where the form should send mail.
+
+### Type Checking, Linting & Tests
 
 ```bash
 npx tsc --noEmit
 npm run lint
+npm test
 ```
 
 ## Customization
@@ -116,7 +138,7 @@ npm run lint
 - **Projects, Experience & Services**: Edit `data/projects.ts`, `data/experience.ts`, and `data/services.ts`.
 - **Visual Assets**: Replace portrait imagery in `public/images/` (`umar.png`, `umar.jpeg`) and project previews in `public/images/projects/`.
 - **Theme Colors & Typography**: Modify design tokens in `styles/theme.ts`.
-- **Contact Form Delivery**: Connect an email or webhook provider (such as Resend or SendGrid) inside `app/api/contact/route.ts` for production email delivery.
+- **Contact Form Delivery**: Configure the five SMTP variables above and adjust `personalInfo.email` in `data/personal.ts` to change the destination inbox.
 
 ## Deployment
 
@@ -124,7 +146,7 @@ Deploy directly with [Vercel](https://vercel.com) or any Node.js hosting provide
 
 1. Push the repository to GitHub (`.gitignore` excludes dependencies, build outputs, local AI/editor tooling, and `.env*` secrets).
 2. Import the repository in Vercel with framework preset **Next.js**.
-3. Configure any required environment variables for email forwarding if integrated into `app/api/contact/route.ts`.
+3. Add the `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, and `SMTP_PASS` variables described above.
 
 ## Contact
 
