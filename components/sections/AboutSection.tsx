@@ -118,83 +118,6 @@ const ProfileCardWrap = styled.div`
     transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .photo-overlay {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(
-      to top,
-      rgba(10, 10, 10, 0.45) 0%,
-      transparent 40%
-    );
-  }
-
-  .floating-badge {
-    position: absolute;
-    bottom: 1.25rem;
-    left: 1.25rem;
-    right: 1.25rem;
-    background: rgba(10, 10, 10, 0.75);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 12px;
-    padding: 0.75rem 1rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: #ffffff;
-    font-size: ${({ theme }) => theme.fontSizes.xs};
-
-    @media (max-width: 767px) {
-      bottom: 0.85rem;
-      left: 0.85rem;
-      right: 0.85rem;
-      padding: 0.55rem 0.75rem;
-      font-size: 0.7rem;
-    }
-
-    .status-dot {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      color: rgba(255, 255, 255, 0.85);
-      font-weight: 500;
-
-      &::before {
-        content: '';
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #2ed573;
-        box-shadow: 0 0 8px #2ed573;
-      }
-    }
-
-    .badge-role {
-      color: ${({ theme }) => theme.colors.accentFrom};
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-size: 0.7rem;
-    }
-  }
-`;
-
-const EngineerInfo = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-
-  .native-shipping {
-    font-size: ${({ theme }) => theme.fontSizes.sm};
-    color: rgba(17, 17, 17, 0.7);
-    line-height: 1.5;
-
-    @media (max-width: 767px) {
-      font-size: 0.8125rem;
-    }
-  }
 `;
 
 const Statement = styled.div`
@@ -404,22 +327,11 @@ export function AboutSection() {
             >
               <img
                 src="/images/umar.jpeg"
-                alt="Umar Nazir - Software Engineer & SEO Executive"
+                alt="Umar Nazir, Software Engineer and Founder of NexGen Developers"
                 className="engineer-img"
                 loading="lazy"
               />
-              <div className="photo-overlay" />
-              <div className="floating-badge">
-                <span className="status-dot">Available Globally</span>
-                <span className="badge-role">Lead Engineer</span>
-              </div>
             </ProfileCardWrap>
-
-            <EngineerInfo>
-              <div className="native-shipping">
-                <strong>Baramulla &amp; Srinagar Native</strong> • Shipping high-performance software across global time zones.
-              </div>
-            </EngineerInfo>
           </EngineerBlock>
 
           {/* Right Column: Word-by-word animated statement */}

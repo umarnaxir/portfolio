@@ -7,7 +7,7 @@ import { LiquidRevealCanvas } from './LiquidRevealCanvas';
 import { ProjectShowcaseMarquee } from './ProjectShowcaseMarquee';
 import { HeroCardCarousel } from './HeroCardCarousel';
 import { PillButton } from '../ui/PillButton';
-import { ArrowDown, GitHubIcon, LinkedInIcon, CloseIcon } from '../ui/Icons';
+import { GitHubIcon, LinkedInIcon, CloseIcon } from '../ui/Icons';
 import { personalInfo } from '@/data/personal';
 import { Container } from '@/styles/primitives';
 
@@ -427,40 +427,6 @@ const HeroSocialRow = styled.div<{ $revealed: boolean }>`
   }
 `;
 
-const StatusBar = styled.div<{ $revealed: boolean }>`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  border-top: 1px solid rgba(17, 17, 17, 0.1);
-  padding-block: 1.25rem;
-  font-size: ${({ theme }) => theme.fontSizes.xs};
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.025em;
-  color: rgba(17, 17, 17, 0.6);
-  opacity: ${({ $revealed }) => ($revealed ? 1 : 0)};
-  transition: opacity 0.8s ease;
-  transition-delay: 900ms;
-
-  .center-text {
-    display: none;
-    @media (min-width: 640px) {
-      display: inline;
-    }
-  }
-
-  .right-text {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  @media (max-width: 767px) {
-    display: none;
-  }
-`;
-
 export function HeroSection() {
   const { isReady, scrollTo, openModal } = useScroll();
   const [heroMouse, setHeroMouse] = React.useState<{
@@ -593,16 +559,6 @@ export function HeroSection() {
             </HeroSocialRow>
           </HeroRightCol>
         </HeroMainGrid>
-
-        {/* Bottom Status Bar */}
-        <StatusBar $revealed={isReady}>
-          <div>Lead Engineer @ Vipthra • Founder @ NexGen</div>
-          <div className="center-text">Baramulla / Srinagar • Remote Worldwide</div>
-          <div className="right-text">
-            <span>Scroll to explore</span>
-            <ArrowDown size="0.85rem" />
-          </div>
-        </StatusBar>
       </HeroShell>
     </HeroWrapper>
   );
